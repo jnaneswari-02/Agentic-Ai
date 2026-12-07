@@ -4,7 +4,6 @@ Day 1 · How LLMs Work & Your First API Call
 Workshop: AI Agents Workshop · Level 1 Fundamentals (Day 1 of 2)
 
 
-
 Case Study: Sweet Crumbs Home Bakery
 
 Environment: Google Colab

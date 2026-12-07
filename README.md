@@ -5,6 +5,7 @@ Workshop: AI Agents Workshop · Level 1 Fundamentals (Day 1 of 2)
 
 Case Study: Sweet Crumbs Home Bakery
 
+
 Environment: Google Colab
 
 Overview

@@ -7,6 +7,7 @@ Case Study: Sweet Crumbs Home Bakery
 
 Environment: Google Colab
 
+
 Overview
 This task introduces the core concepts behind Large Language Models (LLMs) and walks through making a first API call using the OpenAI Python SDK against Groq for the Sweet Crumbs Home Bakery case study.
 

@@ -1,0 +1,90 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Point {
+    double x, y;
+};
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<Point> p(n);
+    for (int i = 0; i < n; i++) {
+        cin >> p[i].x >> p[i].y;
+    }
+
+    double signedArea = 0;
+    double minEdge = 1e9;
+
+    for (int i = 0; i < n; i++) {
+        int j = (i + 1) % n;
+
+        signedArea += p[i].x * p[j].y
+                    - p[j].x * p[i].y;
+
+        double len = abs(p[i].x - p[j].x)
+                   + abs(p[i].y - p[j].y);
+
+        minEdge = min(minEdge, len);
+    }
+
+    double orient = (signedArea > 0) ? 1.0 : -1.0;
+    double maxH = (minEdge - 0.1) / 2.0;
+
+    double best = 0.0;
+
+    for (int step = 1; step <= 250; step++) {
+        double h = step * 0.1;
+
+        if (h > maxH + 1e-9)
+            break;
+
+        vector<Point> q(n);
+
+        for (int i = 0; i < n; i++) {
+            int prev = (i - 1 + n) % n;
+            int next = (i + 1) % n;
+
+            // Find the shifted vertical edge for x
+            if (abs(p[prev].x - p[i].x) < 1e-9) {
+                double dy = p[i].y - p[prev].y;
+                q[i].x = p[i].x
+                       - orient * (dy > 0 ? 1 : -1) * h;
+            } else {
+                double dy = p[next].y - p[i].y;
+                q[i].x = p[i].x
+                       - orient * (dy > 0 ? 1 : -1) * h;
+            }
+
+            // Find the shifted horizontal edge for y
+            if (abs(p[prev].y - p[i].y) < 1e-9) {
+                double dx = p[i].x - p[prev].x;
+                q[i].y = p[i].y
+                       + orient * (dx > 0 ? 1 : -1) * h;
+            } else {
+                double dx = p[next].x - p[i].x;
+                q[i].y = p[i].y
+                       + orient * (dx > 0 ? 1 : -1) * h;
+            }
+        }
+
+        double area = 0.0;
+
+        for (int i = 0; i < n; i++) {
+            int j = (i + 1) % n;
+            area += q[i].x * q[j].y
+                  - q[j].x * q[i].y;
+        }
+
+        area = abs(area) / 2.0;
+
+        double volume = area * h;
+        best = max(best, volume);
+    }
+
+    cout << fixed << setprecision(2) << best << '\n';
+
+    return 0;
+}

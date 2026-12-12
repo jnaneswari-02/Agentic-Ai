@@ -1,0 +1,316 @@
+// 1.   class Solution {
+//  public:
+//    long long factorSum(int N) {
+//        // Your code goes here
+//         long long sum=0;
+//        for(int i=1;i<=(int)sqrt(N);i++){
+//            if(N%i==0){
+//            sum +=  i;
+//               
+//            if( i != N/i)
+//               sum += N/i;
+//            
+//            }
+//        }
+//          return sum;
+//    }
+//};
+//
+//==============================================================================
+// 2.  #include <bits/stdc++.h>
+//using namespace std;
+//   bool is_prime(int n){
+//       if( n < 2 )return false;
+//   
+//   for(int i=2;i<=sqrt(n);i++){
+//       if(n%i==0){
+//           return false;
+//       }
+//   }
+//   return true;
+//   }
+//int main() {
+//	// your code goes here
+// int n;
+// cin >> n;
+//   cout << is_prime(n);
+//   return 0;
+//}
+//=============================================================================
+//3.   class Solution {
+//public:
+//    int findMaxConsecutiveOnes(vector<int>& nums) {
+//         int one_count=0;
+//                int Max=0;
+//        for(int i=0;i<nums.size();i++){
+//               if(nums[i]==1){
+//                one_count++;
+//               
+//               }else{
+//                Max = max(one_count , Max);
+//                one_count=0;
+//               }
+//        }
+//              return   Max = max(one_count , Max);;
+//        }
+//};
+//=================================================================================
+//20-07-2026
+//
+//     
+//
+//  4.#include <bits/stdc++.h>
+//   using namespace std;
+// 
+//      int main() {
+//	// your code goes here
+//	string s="hello";
+//	  char i=0, j = s.size()-1;
+//	  while(i<j){
+//	      int temp=s[i];
+//	      s[i]=s[j];
+//	      s[j]=temp;
+//	      i++;
+//	      j--; 
+//	  }
+//	 
+//	  cout << s <<endl;
+//
+//}
+//
+//
+//
+//====================================================================================
+//
+//
+//  5.class Solution {
+//public:
+//   bool IsVowel(char ch){
+//    ch = tolower(ch);
+//     return ch=='a' || ch=='e' || ch=='o' || ch=='i'|| ch=='u';
+//
+// }
+//    string reverseVowels(string s) {
+//          int i=0 , j = s.size()-1;
+//              while(i < j){
+//    while( i < j && !IsVowel(s[i])){
+//         i++;
+//    }
+//    while(i < j && !IsVowel(s[j])){
+//        j--;
+//    }
+//     swap(s[i],s[j]);
+//     i++;
+//     j--;
+// }
+//  return s;
+//    }
+//};
+//=================================================================================================
+//
+//
+//include<bits/stdc++.h>
+//using namespace std;
+//  int main(){
+// vector<string>names = {"alice","bob","charlie","bob","alice","bob","alice","bob","charlie"};
+// unordered_map<string,int>mp;
+//  for(string name : names){
+//    mp[name]++;
+//  }
+//  for(auto it: mp){
+//   cout << it.first << ": "<< it.second <<endl;
+//}
+//}
+//===================================================================================================
+//28-07-2026
+//
+//
+//
+//
+//#include <iostream>
+//using namespace std;
+//
+//int main() {
+//    int arr[] = {10, 20, 30,40};
+//    int n = 4;
+//     cout << (n*(n+1))/2 << endl;
+//    for (int start = 0; start < n; start++) {         
+//        for (int stop = start; stop < n; stop++) {      
+//
+//            for (int k = start; k <= stop; k++) { 
+//                cout << arr[k] << " ";
+//            }
+//            cout << endl;
+//        }
+//    }
+//
+//    return 0;
+//}
+//=======================================================================
+//#include <iostream>
+//using namespace std;
+//
+//int main() {
+//    string str = "hello";
+//    int n = str.length();
+//     cout << (n*(n+1))/2 << endl;
+//
+//    for (int start = 0; start < n; start++) {         
+//        for (int stop = start; stop < n; stop++) {      
+//
+//            for (int k = start; k <= stop; k++) { 
+//                cout << str[k] << " ";
+//            }
+//            cout << endl;
+//        }
+//    }
+//
+//    return 0;
+//}
+//=============================================================
+//
+//
+//class Solution {
+//public:
+//    double findMaxAverage(vector<int>& nums, int k) {
+//        int left =0;
+//        double currsum =0;
+//        double maxAge = -10000000;
+//        for(int right=0;right<nums.length();right++){
+//          currsum += nums[right];
+//          if(right >= k-1){
+//            double cAge = currsum /k;
+//            maxAge =max(cAge,maxAge);
+//            currsum -= nums[left];
+//            left++;
+//          }
+//
+//        }
+//        return maxAge;
+//    }
+//};
+//
+//
+
+
+
+
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+    vector<int> prefix(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    prefix[0] = arr[0];
+
+    for (int i = 1; i < n; i++) {
+        prefix[i] = prefix[i - 1] + arr[i];
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << prefix[i] << " ";
+    }
+
+    return 0;
+}
+
+
+
+
+ subarraysum or k  = prifix[r] -  prefix[l-1] 
+  
+ prifix[l-1]=pre[r]-kdev
+
+ Difference Array :  diff[l] += val;
+                     diff[r+1] -= val;
+
+ 
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+int main() {
+    Node* node1 = new Node();
+    Node* node2 = new Node();
+    Node* node3 = new Node();
+
+    node1->data = 10;
+    node1->next = second;
+
+    node2->data = 20;
+    node2->next = third;
+
+    node3>data = 30;
+    node3>next = NULL;
+
+    Node* temp = first;
+
+    while (temp != NULL) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+
+    return 0;
+}
+
+
+ if head is null --> newNode->next = head ;
+
+
+
+
+
+if(head==null){
+ head = newNode;
+}else{
+ newNode.next = head 
+head = newNode;
+}
+hea d= newDae3
+
+node newNode
+
+
+
+Methods     sll(with head)       sll(head and tail)   dll(groud pointer)
+get(index)         o(N)              o(n)                   o
+)addAthead(val)            
+assattail()
+
+
+ subarrays - n(n+1)/2
+ subseq - 2^n 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
